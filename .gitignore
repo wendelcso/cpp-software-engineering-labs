@@ -1,0 +1,35 @@
+# Binaries and build artifacts
+**/bin/*
+*.o
+*.so
+*.dll
+*.exe
+*.a
+*.out
+
+# Databases
+*.db
+*.db-journal
+
+# Qt / qmake generated files
+*.pro.user
+.qmake.stash
+Makefile.Debug
+Makefile.Release
+Makefile.qt
+moc_*
+ui_*
+*.moc
+qt_intro
+calculadora
+sgpr_gui
+
+# Documentation generated output
+**/documentation/
+**/docs/html/
+
+# Editor / OS clutter
+*.autosave
+*~
+.vscode/
+build/

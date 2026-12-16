@@ -1,31 +1,34 @@
-.PHONY: all DLL BUILD_PRODUCT product BUILD_UNIT_TEST unit BUILD_FUNC_TEST funcional clean
+.PHONY: all dll bapp app bunit unit bfuncional funcional documentation clean
 
-all: BUILD_PRODUCT BUILD_UNIT_TEST BUILD_FUNC_TEST
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra
 
-DLL:
-	@g++ -shared -fPIC -o ./bin/libbib.so ./src/*.cpp
+all: bapp bunit bfuncional
 
-BUILD_PRODUCT: DLL
-	@g++ ./src/*.cpp ./bin/libbib.so -o ./bin/product
+dll:
+	@mkdir -p bin
+	$(CXX) $(CXXFLAGS) -shared -fPIC src/lib/*.cpp -o ./bin/libbib.so
 
-product:
-	./bin/product
+bapp: dll
+	$(CXX) $(CXXFLAGS) -I./src/lib ./src/app/*.cpp -L./bin -lbib -o ./bin/app
 
-BUILD_UNIT_TEST: DLL
-	@g++ ./test/unit/*.cpp ./bin/libbib.so -o ./bin/unit_tests
+app: bapp
+	LD_LIBRARY_PATH=./bin ./bin/app
 
-unit:
-	./bin/unit_tests
+bunit: dll
+	$(CXX) $(CXXFLAGS) -I./src/lib test/unit/*.cpp -L./bin -lbib -o ./bin/unit_teste
 
-BUILD_FUNC_TEST: DLL
-	@g++ ./test/funcional/*.cpp ./bin/libbib.so -o ./bin/funcional_tests
+unit: bunit
+	LD_LIBRARY_PATH=./bin ./bin/unit_teste
 
-funcional: 
-	./bin/funcional_tests
+bfuncional: dll
+	$(CXX) $(CXXFLAGS) -I./src/lib test/funcional/*.cpp test/flows/*.cpp -L./bin -lbib -o ./bin/func_teste
+
+funcional: bfuncional
+	LD_LIBRARY_PATH=./bin ./bin/func_teste
+
+documentation:
+	doxygen Doxyfile
 
 clean:
-	@rm -f ./bin/*.o
-	@rm -f ./bin/*.so
-	@rm -f ./bin/unit_tests
-	@rm -f ./bin/funcional_tests
-	@rm -f ./bin/product
+	@rm -rf ./bin/*

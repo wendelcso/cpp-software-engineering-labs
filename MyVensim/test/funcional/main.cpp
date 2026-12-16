@@ -1,16 +1,13 @@
-#ifndef MAIN_FUNCIONAL_TESTS
-#define MAIN_FUNCIONAL_TESTS
+/**
+ * @file main.cpp
+ * @brief Entry point for executing functional tests.
+ */
 
 #include "funcional_tests.h"
-#include "../../src/model.h"
-#include "../../src/system.h"
-#include "../../src/flow.h"
 
-int main(){
+int main() {
     exponentialFuncionalTest();
     logisticalFuncionalTest();
     complexFuncionalTest();
     return 0;
 }
-
-#endif
